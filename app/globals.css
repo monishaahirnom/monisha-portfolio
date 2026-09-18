@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f7f7f4;
   --foreground: #171717;
+
+  --primary: #5b5bd6;
+  --primary-light: #8b7cf6;
+
+  --muted: #6b6b6b;
+  --border: #e7e7e2;
+
+  --card: #ffffff;
+  --card-hover: #fafaff;
 }
 
 @theme inline {
@@ -12,15 +21,129 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #dcdcff;
+  color: #171717;
+}
+
+/* Smooth links */
+
+a {
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Better buttons */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f7f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9c9c4;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a2;
+}
+
+/* Floating / glass navigation */
+
+nav {
+  border-bottom: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+nav > div {
+  margin-top: 18px;
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 35px rgba(23, 23, 23, 0.06);
+  backdrop-filter: blur(18px);
+}
+
+/* Main sections */
+
+section {
+  position: relative;
+}
+
+/* Project cards */
+
+article {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 10px 40px rgba(23, 23, 23, 0.04);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+article:hover {
+  transform: translateY(-5px);
+  border-color: rgba(91, 91, 214, 0.35) !important;
+  box-shadow: 0 18px 50px rgba(23, 23, 23, 0.08);
+}
+
+/* Image */
+
+img {
+  transition: transform 500ms ease;
+}
+
+img:hover {
+  transform: scale(1.03);
+}
+
+/* Better focus accessibility */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* Mobile navigation spacing */
+
+@media (max-width: 768px) {
+  nav > div {
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 10px;
+  }
 }
