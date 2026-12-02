@@ -17,8 +17,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
 }
 
 * {
@@ -33,7 +32,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -102,33 +101,7 @@ section {
   position: relative;
 }
 
-/* Project cards */
 
-article {
-  background: rgba(255, 255, 255, 0.8) !important;
-  border-color: var(--border) !important;
-  box-shadow: 0 10px 40px rgba(23, 23, 23, 0.04);
-  transition:
-    transform 250ms ease,
-    box-shadow 250ms ease,
-    border-color 250ms ease;
-}
-
-article:hover {
-  transform: translateY(-5px);
-  border-color: rgba(91, 91, 214, 0.35) !important;
-  box-shadow: 0 18px 50px rgba(23, 23, 23, 0.08);
-}
-
-/* Image */
-
-img {
-  transition: transform 500ms ease;
-}
-
-img:hover {
-  transform: scale(1.03);
-}
 
 /* Better focus accessibility */
 
@@ -146,4 +119,54 @@ button:focus-visible {
     margin-right: 16px;
     margin-top: 10px;
   }
+}
+/* Headings */
+
+.font-display {
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+}
+
+/* Keep headings clear of the fixed navigation */
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* One orchestrated hero entrance */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.rise-1 { animation-delay: 60ms; }
+.rise-2 { animation-delay: 160ms; }
+.rise-3 { animation-delay: 280ms; }
+.rise-4 { animation-delay: 400ms; }
+.rise-5 { animation-delay: 500ms; }
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.pulse {
+  animation: pulse 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { opacity: 1; animation: none; }
+  .pulse { animation: none; }
 }
