@@ -183,7 +183,7 @@ export default function Home() {
       <nav className="fixed left-0 right-0 top-0 z-50" aria-label="Main">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 md:px-7">
           <a href="#home" className="font-display text-lg font-bold tracking-tight">
-            Monisha<span className="text-[#5b5bd6]">.</span>
+            Monisha Thandavamoorthy<span className="text-[#5b5bd6]">.</span>
           </a>
 
           <div className="hidden items-center gap-7 text-sm text-[#5f5f5f] md:flex">
