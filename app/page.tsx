@@ -345,6 +345,16 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+                            <figure className="mt-10 max-w-xs">
+                <img
+                  src="/graduation.jpg"
+                  alt="Monisha at her University of Windsor graduation"
+                  className="aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
+                />
+                <figcaption className="mt-3 text-sm text-[#8a8a8a]">
+                  Graduation, University of Windsor
+                </figcaption>
+              </figure>
             </div>
 
             <div className="max-w-[62ch] space-y-6 text-base leading-8 text-[#5f5f5f]">
